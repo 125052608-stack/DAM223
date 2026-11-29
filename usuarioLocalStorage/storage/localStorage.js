@@ -32,7 +32,7 @@ export const consultarDatos = async (clave) => {
     }
 };
 
-// Elimina
+// Elimina los datos de localstorage
 export const eliminarDatos = async (clave) => {
     try {
         verificarEntornoWeb();

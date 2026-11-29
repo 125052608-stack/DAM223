@@ -8,7 +8,7 @@ const validarDatosUsuario = (nombre, edad) => {
         throw new Error('El nombre es obligatorio.');
     }
 
-    if (edad === undefined || edad === null || String(edad).trim() === '') {
+    if (edad === undefined || edad === null ) {
         throw new Error('La edad es obligatoria.');
     }
 
@@ -63,16 +63,6 @@ export const actualizarUsuario = async (id, nombre, edad) => {
         throw new Error('No se encontró el usuario que intentas actualizar.');
     }
 
-  // Verificar que el nuevo nombre no choque con otro usuario distinto
-    const nombreDuplicado = usuarios.some(
-        (u) =>
-        String(u.id) !== String(id) &&
-        u.nombre.trim().toLowerCase() === nombre.trim().toLowerCase()
-    );
-    if (nombreDuplicado) {
-        throw new Error('Ya existe otro usuario con ese nombre.');
-    }
-
     usuarios[indice] = {
         ...usuarios[indice],
         nombre: nombre.trim(),
@@ -93,6 +83,5 @@ export const eliminarUsuario = async (id) => {
     }
 
     await guardarDatos(CLAVE_USUARIOS, listaFiltrada);
-    eliminarDatos(id);
     return true;
 };
